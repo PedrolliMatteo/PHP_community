@@ -12,43 +12,27 @@
         require_once("db.php");
     ?>
 
-    <?php         
+    <?php
 
         $db = new Database();
 
-        $lista = $db->getGatti();
-        
-        if (count($lista) == 0) 
+        if ($_SERVER["REQUEST_METHOD"] === "POST") 
         {
-            echo "<p>Nessun gatto registrato.</p>";
-            return;
-        }
-        else
-        {
-            
-    ?>
+            echo $_POST["nome"];
+            $gattoSelezionato = $db->getGatto($_POST["nome"]);
 
-    <table style="border-spacing: 30px; text-align: left;">
-        <tr><th>Nome</th><th>Livello</th><th>Tipo di attacco</th><th> </th></tr>
-        <?php   
-            foreach ($lista as $gatto) 
-            {
-                echo "<tr>";
-                echo "<td>" . $gatto->nome . "</td>";
-                echo "<td>" . $gatto->livello . "</td>";
-                echo "<td>" . $gatto->tipo_attacco . "</td>";
-            ?>
-            <form action="modify.php" method="post">
-                <td>
-                    <button type="submit" name="nome" value="<?php echo $gatto->nome ?>">modifica</button>
-                </td>     
-            </form>   
-            <?php
-            }
+            //questo non va, quindi getGatto() non va
+            echo $gattoSelezionato->nome . " ";
+            echo $gattoSelezionato->livello . " ";
+            echo $gattoSelezionato->tipo_attacco;
+
+            //devo fare richesta post con nuove info e creare gatto con nuove info
+            $db->modifyGatto($gattoModificato, $gattoSelezionato->nome);
+
+            header("Location: index.php");
+            exit;
         }
-        ?>
-    </table>
-    
+    ?>
 
 </body>
 </html>

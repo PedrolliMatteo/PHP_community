@@ -36,6 +36,18 @@
             return $gatti;
         }
 
+        public function getGatto(string $nome)
+        { 
+            $sql = "SELECT * FROM Gatto WHERE nome = ?";
+            $query = $this->pdo->prepare($sql);
+            $query->execute([$nome]);
+
+            $riga = $query->fetchAll(PDO::FETCH_ASSOC);
+            $prova = new Gatto($riga);
+
+            return $prova;
+        }
+
         public function insertGatto(Gatto $gatto)
         {
             $sql = "INSERT INTO Gatto (nome, livello, tipo_attacco)
@@ -47,6 +59,19 @@
                 $gatto->nome, 
                 $gatto->livello, 
                 $gatto->tipo_attacco
+            ]);
+        }
+
+        public function modifyGatto(Gatto $gatto, $nomeVecchio)
+        {
+            $sql = "UPDATE Gatto SET nome = ?, livello = ?, tipo_attacco = ? WHERE nome = ?";
+            $query = $this->pdo->prepare($sql);
+
+            $query->execute([
+                $gatto->nome, 
+                $gatto->livello, 
+                $gatto->tipo_attacco,
+                $nomeVecchio
             ]);
         }
 

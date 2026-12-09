@@ -1,3 +1,24 @@
+
+<?php
+
+    require_once("db.php");
+
+    $db = new Database();
+
+    if ($_SERVER["REQUEST_METHOD"] === "POST") 
+    {
+        $nomeDaEliminare = $_POST["nome"] ?? "";
+
+        if ($nomeDaEliminare !== "")
+        {
+            $db->deleteGatto($nomeDaEliminare);
+        }
+
+        header("Location: index.php");
+        exit;
+    }
+?>
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -9,7 +30,6 @@
     
     <?php 
         require_once("navbar.php"); 
-        require_once("db.php");
     ?>
 
     <!-- nome, livello, vita, attacco, tipo di attacco, tempo di attacco, raggio di attacco, velocità, ricarica -->
@@ -49,20 +69,34 @@
     ?>
 
     <table style="border-spacing: 30px; text-align: left;">
-        <tr><th>Nome</th><th>Livello</th><th>Tipo di attacco</th></tr>
+        <tr><th>Nome</th><th>Livello</th><th>Tipo di attacco</th><th>elimina</th><th>modifica</th></tr>
         <?php   
             // Stampa i dati di ogni gatto.
             foreach ($lista as $gatto) 
             {
-                echo "<tr><td>" . $gatto->nome . "</td>";
+                echo "<tr>";
+                echo "<td>" . $gatto->nome . "</td>";
                 echo "<td>" . $gatto->livello . "</td>";
                 //echo "<p>Vita: " . htmlspecialchars($gatto->vita) . "</p>";
                 //echo "<p>Attacco: " . htmlspecialchars($gatto->attacco) . "</p>";
-                echo "<td>" . $gatto->tipo_attacco . "</td></tr>";
+                echo "<td>" . $gatto->tipo_attacco . "</td>";
                 //echo "<p>Tempo di attacco: " . htmlspecialchars($gatto->tempo_attacco) . "</p>";
                 //echo "<p>Raggio di attacco: " . htmlspecialchars($gatto->raggio_attacco) . "</p>";
                 //echo "<p>Velocità: " . htmlspecialchars($gatto->velocità) . "</p>";
                 //echo "<p>Ricarica: " . htmlspecialchars($gatto->ricarica) . "</p>";
+            ?>
+            <form action="index.php" method="post" onsubmit="if(!confirm('Vuoi davvero eliminare <?php echo $gatto->nome ?>?')){return false;} ">
+                <td>
+                    <button type="submit" name="nome" value="<?php echo $gatto->nome ?>">elimina</button>
+                </td>     
+            </form>
+            <form action="modify.php" method="post">
+                <td>
+                    <button type="submit" name="nome" value="<?php echo $gatto->nome ?>">modifica</button>
+                </td>     
+            </form>      
+            </tr>
+            <?php
             }
         }
         ?>
