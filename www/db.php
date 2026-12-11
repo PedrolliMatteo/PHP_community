@@ -42,7 +42,7 @@
             $query = $this->pdo->prepare($sql);
             $query->execute([$nome]);
 
-            $riga = $query->fetchAll(PDO::FETCH_ASSOC);
+            $riga = $query->fetch(PDO::FETCH_ASSOC);
             $prova = new Gatto($riga);
 
             return $prova;

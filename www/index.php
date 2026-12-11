@@ -69,7 +69,7 @@
     ?>
 
     <table style="border-spacing: 30px; text-align: left;">
-        <tr><th>Nome</th><th>Livello</th><th>Tipo di attacco</th><th>elimina</th><th>modifica</th></tr>
+        <tr><th>Nome</th><th>Livello</th><th>Tipo di attacco</th><th></th><th></th></tr>
         <?php   
             // Stampa i dati di ogni gatto.
             foreach ($lista as $gatto) 
